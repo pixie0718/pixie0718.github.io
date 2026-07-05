@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shrushti Nagpure – CV</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #222;
+    background: #fff;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    padding: 14mm 16mm 12mm 16mm;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .header-left { flex: 1; }
+
+  .header-left h1 {
+    font-size: 26pt;
+    font-weight: 900;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+
+  .header-left .subtitle {
+    font-size: 11pt;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+
+  .header-left .contact {
+    font-size: 9.5pt;
+    color: #444;
+    line-height: 1.7;
+  }
+
+  .header-right {
+    width: 90px;
+    height: 90px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-left: 20px;
+    background: #dde6ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 9pt;
+    text-align: center;
+  }
+
+  .header-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  hr.divider {
+    border: none;
+    border-top: 2px solid #2a7ab5;
+    margin: 8px 0 10px 0;
+  }
+
+  /* ── SECTIONS ── */
+  .section { margin-bottom: 10px; }
+
+  .section-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #2a7ab5;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  hr.thin {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin-bottom: 8px;
+  }
+
+  /* ── COMPANY BLOCK ── */
+  .company-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 2px;
+  }
+
+  .company-name {
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .company-location {
+    font-size: 9pt;
+    color: #777;
+  }
+
+  /* ── ROLE BLOCK ── */
+  .role {
+    margin-left: 14px;
+    margin-bottom: 9px;
+    border-left: 2px solid #d0dff0;
+    padding-left: 10px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .role-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .role-title {
+    font-size: 10.2pt;
+    font-weight: 700;
+    color: #2a7ab5;
+  }
+
+  .role-date {
+    font-size: 9pt;
+    color: #777;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .role-products {
+    font-size: 9pt;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  /* ── BULLET LIST ── */
+  ul.bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  ul.bullets li {
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 2px;
+    line-height: 1.4;
+    font-size: 10pt;
+  }
+
+  ul.bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #2a7ab5;
+    font-weight: bold;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-entry { margin-bottom: 8px; }
+
+  .edu-entry .degree {
+    font-weight: 700;
+    font-size: 10.5pt;
+  }
+
+  .edu-entry .edu-institution {
+    font-size: 10pt;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+
+  .edu-entry .edu-meta {
+    font-size: 9.5pt;
+    color: #555;
+  }
+
+  /* ── SKILLS ── */
+  .skill-row {
+    font-size: 10pt;
+    margin-bottom: 3px;
+    line-height: 1.45;
+  }
+
+  .skill-row strong { color: #1a1a1a; }
+
+  /* ── PROJECT ── */
+  .project { margin-bottom: 10px; }
+
+  .project-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+  }
+
+  .project-meta {
+    font-size: 9.5pt;
+    color: #555;
+    margin-bottom: 4px;
+  }
+
+  /* ── LANG ── */
+  .lang-line {
+    font-size: 10pt;
+    line-height: 1.6;
+  }
+
+  #wp-role { page-break-before: always; break-before: always; }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin: 0; padding: 14mm 16mm 12mm 16mm; }
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    @page :first { margin: 0; }
+    @page :left { margin: 0; }
+    @page :right { margin: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>SHRUSHTI NAGPURE</h1>
+      <div class="subtitle">Full Stack Developer | SEO Strategist | Product Manager</div>
+      <div class="contact">
+        +91 9662315023 | srushtinagpure07@gmail.com<br>
+        <a href="https://linkedin.com/in/shrushti-nagpure" style="color:#2a7ab5; text-decoration:none;">linkedin.com/in/shrushti-nagpure</a>
+        &nbsp;|&nbsp;
+        <a href="https://github.com/pixie0718" style="color:#2a7ab5; text-decoration:none;">github.com/pixie0718</a>
+        &nbsp;|&nbsp;
+        Ahmedabad, Gujarat, India
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PROFESSIONAL SUMMARY -->
+  <div class="section">
+    <div class="section-title">Professional Summary</div>
+    <hr class="thin">
+    <p style="font-size:10pt; line-height:1.55;">
+      Versatile Full Stack Developer with 2+ years of progressive experience across development, SEO strategy,
+      team leadership, and product management — all within a multi-product technology company. Grew from
+      WordPress Developer to AI-assisted Full Stack Developer, leading a team of 10 and managing 3+ live
+      products simultaneously. Proficient in React.js, Next.js, React Native, Laravel, and Python-based ML.
+      Scaled organic SEO from 1,000 to 50,000+ monthly impressions. Passionate about machine learning,
+      new technologies, and building products that solve real problems.
+    </p>
+  </div>
+
+  <!-- WORK EXPERIENCE -->
+  <div class="section">
+    <div class="section-title">Work Experience</div>
+    <hr class="thin">
+
+    <!-- COMPANY: House of Cre8r -->
+    <div style="margin-bottom: 4px;">
+      <div class="company-header">
+        <div class="company-name">House of Cre8r &nbsp;<span style="font-weight:400; color:#555; font-size:9.5pt;">— Product Technology Company</span></div>
+        <div class="company-location">Ahmedabad, Gujarat, India</div>
+      </div>
+      <div style="font-size:9pt; color:#666; margin-bottom:8px; font-style:italic;">
+        Products: TransRentals &nbsp;·&nbsp; GreyAcademy &nbsp;·&nbsp; TAB (The Awakened Buddha) &nbsp;·&nbsp; E-commerce Platform
+      </div>
+    </div>
+
+    <!-- ROLE 5: Full Stack Developer -->
+    <div class="role">
+      <div class="role-header">
+        <div class="role-title">Full Stack Developer &amp; Product Manager</div>
+        <div class="role-date">2024 – Present</div>
+      </div>
+      <div class="role-products">Products: TransRentals, GreyAcademy, TAB, E-commerce</div>
+      <ul class="bullets">
+        <li>Built and deployed full-stack applications using Next.js, React.js, React Native, and Laravel with AI-assisted development (Claude, Cursor, GitHub Copilot)</li>
+        <li>Fully managing TransRentals — a multi-category vehicle rental platform with vendor dashboards, booking workflows, and live deployment</li>
+        <li>Developed React Native mobile apps for cross-platform Android &amp; iOS delivery</li>
+        <li>Led end-to-end product delivery on GreyAcademy and TAB across development, design, and deployment</li>
+        <li>Managed and delivered an e-commerce platform covering product listings, cart, payments, and order management</li>
+        <li>Overseeing a cross-functional team of 10 — developers, designers, marketers, and sales</li>
+        <li>Managed deployment pipelines on Vercel, Hostinger, and Linode using MySQL and TiDB databases</li>
+      </ul>
+    </div>
+
+    <!-- ROLE 4: Laravel Developer -->
+    <div class="role">
+      <div class="role-header">
+        <div class="role-title">PHP / Laravel Backend Developer</div>
+        <div class="role-date">2024</div>
+      </div>
+      <div class="role-products">Products: TransRentals</div>
+      <ul class="bullets">
+        <li>Transitioned company stack from WordPress to Laravel as the business scaled its technology needs</li>
+        <li>Developed backend systems, REST APIs, authentication flows, and database architecture in Laravel &amp; PHP</li>
+        <li>Managed server-side logic, admin panels, and role-based access control for the TransRentals platform</li>
+      </ul>
+    </div>
+
+    <!-- ROLE 3: Team Leader -->
+    <div class="role">
+      <div class="role-header">
+        <div class="role-title">Team Leader</div>
+        <div class="role-date">2023 – 2024</div>
+      </div>
+      <div class="role-products">Products: TransRentals, GreyAcademy</div>
+      <ul class="bullets">
+        <li>Led a team of 4–5 people across development and content, coordinating sprint planning and task delivery</li>
+        <li>Managed cross-product workloads, delegated responsibilities, and ensured on-time project completion</li>
+        <li>Acted as the primary point of contact between the development team and product stakeholders</li>
+      </ul>
+    </div>
+
+    <!-- ROLE 2: SEO Specialist -->
+    <div class="role">
+      <div class="role-header">
+        <div class="role-title">SEO Specialist &amp; Website Manager</div>
+        <div class="role-date">2023 – 2024</div>
+      </div>
+      <div class="role-products">Products: TransRentals, TAB</div>
+      <ul class="bullets">
+        <li>Scaled organic SEO impressions from 1,000 to 50,000+ monthly through keyword strategy, on-page optimization, and technical SEO</li>
+        <li>Managed Google Search Console — tracked indexing, fixed crawl errors, monitored Core Web Vitals, and optimized search performance</li>
+        <li>Handled complete website management including content publishing, performance monitoring, and CMS workflows</li>
+        <li>Implemented structured data, sitemap management, and page speed improvements</li>
+      </ul>
+    </div>
+
+    <!-- ROLE 1: WordPress Developer -->
+    <div class="role" id="wp-role">
+      <div class="role-header">
+        <div class="role-title">WordPress Developer</div>
+        <div class="role-date">2023</div>
+      </div>
+      <div class="role-products">Products: TransRentals, TAB</div>
+      <ul class="bullets">
+        <li>Built responsive WordPress websites from scratch using Oxygen Builder and Elementor page builders</li>
+        <li>Developed custom layouts, landing pages, and WooCommerce integrations for product and booking flows</li>
+        <li>Implemented site performance improvements and handled CMS configuration and content workflows</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section">
+    <div class="section-title">Education</div>
+    <hr class="thin">
+
+    <div class="edu-entry">
+      <div class="degree">Master of Computer Applications (MCA)</div>
+      <div class="edu-institution">Manipal University Jaipur</div>
+      <div class="edu-meta">Completed August 2025 | CGPA: 8.32 | Specialization: Software Engineering, AI &amp; Web Technologies</div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="degree">Bachelor of Computer Applications (BCA)</div>
+      <div class="edu-institution">P. D. Pandya Institute of Computer Applications</div>
+      <div class="edu-meta">Graduated April 2023 | CGPA: 7.96</div>
+    </div>
+
+    <div class="edu-entry">
+      <div class="degree">Higher Secondary Certificate (HSC) – Commerce</div>
+      <div class="edu-meta">2020 | 72%</div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL SKILLS -->
+  <div class="section">
+    <div class="section-title">Technical Skills</div>
+    <hr class="thin">
+    <div class="skill-row"><strong>Languages:</strong> Python, JavaScript, PHP</div>
+    <div class="skill-row"><strong>Frameworks &amp; Libraries:</strong> React.js, Next.js, React Native, Laravel, WordPress, Scikit-learn, OpenCV</div>
+    <div class="skill-row"><strong>CMS &amp; Builders:</strong> WordPress, Oxygen Builder, Elementor, WooCommerce</div>
+    <div class="skill-row"><strong>AI Tools:</strong> Claude AI, Cursor, GitHub Copilot, Codex, Prompt Engineering</div>
+    <div class="skill-row"><strong>SEO &amp; Analytics:</strong> Google Search Console, On-Page SEO, Technical SEO, Core Web Vitals, Keyword Strategy</div>
+    <div class="skill-row"><strong>Databases:</strong> MySQL, TiDB</div>
+    <div class="skill-row"><strong>Deployment:</strong> Vercel, Hostinger, Linode</div>
+    <div class="skill-row"><strong>Other:</strong> Chrome Extension Development (Manifest V3), REST APIs, Machine Learning (Scikit-learn)</div>
+    <div class="skill-row"><strong>Soft Skills:</strong> Team Leadership, Product Management, Cross-functional Coordination, Adaptability</div>
+  </div>
+
+  <!-- ACADEMIC PROJECTS -->
+  <div class="section">
+    <div class="section-title">Academic Projects</div>
+    <hr class="thin">
+
+    <div class="project">
+      <div class="project-title">ScamSniper – Anti-Scam Browser Extension</div>
+      <div class="project-meta">MCA Final Year Project | Manipal University Jaipur | JavaScript, Python, Machine Learning, Chrome APIs</div>
+      <ul class="bullets">
+        <li>Built an AI-powered Chrome extension that detects and blocks scam/fraudulent websites in real time</li>
+        <li>Implemented a page scanning system that evaluates website safety before any payment or data entry</li>
+        <li>Integrated ad-blocking functionality to suppress intrusive ads containing malicious redirects</li>
+        <li>Developed using Manifest V3 Chrome architecture with ML-based scam detection engine achieving 96% accuracy</li>
+      </ul>
+    </div>
+
+    <div class="project">
+      <div class="project-title">Event Management System</div>
+      <div class="project-meta">BCA Final Year Project | P. D. Pandya Institute of Computer Applications | Core PHP, MySQL</div>
+      <ul class="bullets">
+        <li>Developed a web application for managing large-scale events (weddings, corporate events, ceremonies)</li>
+        <li>Implemented event listings, bookings, vendor management, and scheduling modules using Core PHP and MySQL</li>
+        <li>Delivered a complete product with user-facing booking flow and a separate admin management panel</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section">
+    <div class="section-title">Certifications</div>
+    <hr class="thin">
+    <ul class="bullets">
+      <li>PHP Internship Certificate | Akash Technolab</li>
+      <li>PHP &amp; Complete Front End + Back End Course | Udemy</li>
+      <li>Responsive Web Design | freeCodeCamp</li>
+      <li>MySQL with Information Technology | Coursera</li>
+      <li>Interview Skills | TCS iON</li>
+    </ul>
+  </div>
+
+
+  <!-- LANGUAGES -->
+  <div class="section">
+    <div class="section-title">Languages</div>
+    <hr class="thin">
+    <div class="lang-line">
+      <strong>English</strong> – Basic &nbsp;|&nbsp;
+      <strong>Hindi</strong> – Native &nbsp;|&nbsp;
+      <strong>Gujarati</strong> – Conversational
+    </div>
+  </div>
+
+
+</div>
+</body>
+</html>
