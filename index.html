@@ -139,7 +139,7 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
 
 /* ─── BENTO (FLIP CARDS) ─── */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .b-bio{grid-column:span 4;grid-row:span 2}
 .b-loc{grid-column:span 2}
 .b-edu{grid-column:span 2}
@@ -180,7 +180,7 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .skdot.v{background:var(--vl);box-shadow:0 0 7px var(--vl)}
 .skdot.g{background:var(--gr);box-shadow:0 0 7px var(--gr)}
 .skdot.o{background:#f97316;box-shadow:0 0 7px #f97316}
-.sk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .sk-cat{background:var(--card);border:1px solid var(--bord);border-radius:16px;padding:20px;transition:all .3s cubic-bezier(.23,1,.32,1)}
 .sk-cat:hover{border-color:rgba(0,229,255,.2);background:rgba(0,229,255,.025);transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.4)}
 .sk-cat-hd{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--bord)}
@@ -191,7 +191,7 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .sk-cat:hover .sk-tag{border-color:rgba(0,229,255,.12);color:var(--mu)}
 
 /* ─── EXPERIENCE ─── */
-.exp-track{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.exp-track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 .ec{background:var(--card);border:1px solid var(--bord);border-radius:18px;padding:28px 30px;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.23,1,.32,1)}
 .ec::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--vi));transform:scaleX(0);transform-origin:left;transition:transform .35s}
 .ec:hover::before{transform:scaleX(1)}
@@ -205,8 +205,8 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .ebullets li strong{color:var(--tx);font-weight:600}
 
 /* ─── PROJECTS (BROWSER FRAME) ─── */
-.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pcard{background:var(--card);border:1px solid var(--bord);border-radius:20px;position:relative;overflow:visible;transition:transform .15s ease-out,box-shadow .15s ease-out;transform-style:preserve-3d}
+.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pcard{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--bord);border-radius:20px;position:relative;overflow:visible;transition:transform .15s ease-out,box-shadow .15s ease-out;transform-style:preserve-3d;cursor:pointer}
 /* Browser chrome bar */
 .pbrowser{background:rgba(255,255,255,.05);border-bottom:1px solid var(--bord);border-radius:20px 20px 0 0;padding:11px 16px;display:flex;align-items:center;gap:8px;flex-shrink:0}
 .bdots{display:flex;gap:5px}
@@ -227,7 +227,7 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .pcard:hover .ptag{border-color:rgba(0,229,255,.15);color:var(--mu)}
 .plive{display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-size:12px;font-weight:600;font-family:'JetBrains Mono',monospace;color:var(--dim);transition:color .2s;text-transform:uppercase;letter-spacing:.5px}
 .plive::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 6px var(--gr);animation:bp 2s infinite;flex-shrink:0}
-.plive:hover{color:var(--gr)}
+.pcard:hover .plive{color:var(--gr)}
 .pfeat{grid-column:span 2}
 .pfeat-badge{position:absolute;top:-1px;left:24px;background:linear-gradient(135deg,var(--cyan),var(--vi));color:#fff;font-size:9px;font-family:'JetBrains Mono',monospace;font-weight:700;padding:4px 12px;border-radius:0 0 8px 8px;letter-spacing:.8px;text-transform:uppercase;z-index:2}
 .pacad{grid-column:span 3;background:linear-gradient(135deg,rgba(0,255,136,.03),rgba(0,229,255,.03));border-color:rgba(0,255,136,.1)}
@@ -241,7 +241,7 @@ nav.scrolled{background:rgba(5,8,16,.9);backdrop-filter:blur(24px);padding:13px 
 .ch2{font-size:clamp(38px,6vw,68px);font-weight:900;letter-spacing:-3px;line-height:1.05;margin-bottom:18px}
 .cg{background:linear-gradient(135deg,var(--cyan),var(--vl));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .csub{font-size:clamp(14px,3.8vw,16px);color:var(--mu);line-height:1.75;margin-bottom:40px}
-.clinks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:44px;text-align:left}
+.clinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:44px;text-align:left}
 .clink{display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bord);padding:17px 20px;border-radius:14px;transition:all .25s;font-size:14px;font-weight:500;position:relative;overflow:hidden}
 .clink::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,229,255,.04),rgba(147,51,234,.04));opacity:0;transition:opacity .25s}
 .clink:hover::after{opacity:1}
@@ -267,15 +267,19 @@ footer p{font-size:12px;color:var(--dim)}
   nav,nav.scrolled{padding-left:20px;padding-right:20px}
   .nlinks{display:none}
   .hero,.sec,.csec{padding-left:20px;padding-right:20px}
+  .sec{padding-top:56px !important;padding-bottom:56px !important}
+  .csec{padding-top:56px;padding-bottom:56px}
+  .ssb{margin-bottom:36px}
+  .sk-rows{margin-bottom:32px}
   .hero{padding-top:100px}
-  .bento{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .b-bio{grid-column:span 2;grid-row:span 1}
   .b-now,.b-stk{grid-column:span 2}
-  .exp-track{grid-template-columns:1fr}
-  .pg{grid-template-columns:1fr}
+  .exp-track{grid-template-columns:minmax(0,1fr)}
+  .pg{grid-template-columns:minmax(0,1fr)}
   .pfeat,.pacad{grid-column:span 1}
-  .clinks{grid-template-columns:1fr}
-  .sk-grid{grid-template-columns:repeat(2,1fr)}
+  .clinks{grid-template-columns:minmax(0,1fr)}
+  .sk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hsep{display:none}
   .hstats{gap:24px}
   .hscroll{left:20px}
@@ -288,14 +292,16 @@ footer p{font-size:12px;color:var(--dim)}
 }
 
 @media(max-width:480px){
+  .sec{padding-top:44px !important;padding-bottom:44px !important}
+  .csec{padding-top:44px;padding-bottom:44px}
   .hero{padding-top:88px}
   .hbadge{font-size:10px;padding:8px 14px;border-radius:14px;align-items:flex-start;line-height:1.5}
   .bdot{margin-top:3px}
   .hstats{gap:20px 28px}
   .hcta{gap:10px}
   .btn{padding:12px 22px;font-size:14px}
-  .sk-grid{grid-template-columns:1fr}
-  .bento{grid-template-columns:1fr}
+  .sk-grid{grid-template-columns:minmax(0,1fr)}
+  .bento{grid-template-columns:minmax(0,1fr)}
   .b-bio,.b-loc,.b-edu,.b-now,.b-stk{grid-column:span 1}
 }
 
@@ -576,7 +582,7 @@ footer p{font-size:12px;color:var(--dim)}
   <div class="pg">
 
     <!-- TRANSRENTALS — featured -->
-    <div class="pcard pfeat r3d tilt">
+    <a href="https://transrentals.in/" target="_blank" rel="noopener" class="pcard pfeat r3d tilt">
       <div class="pfeat-badge">Built & Owns Everything</div>
       <div class="pglow"></div>
       <div class="pbrowser">
@@ -591,12 +597,12 @@ footer p{font-size:12px;color:var(--dim)}
         <div class="ptags">
           <span class="ptag">Next.js</span><span class="ptag">React Native</span><span class="ptag">Laravel</span><span class="ptag">MySQL</span><span class="ptag">TiDB</span><span class="ptag">Vercel</span>
         </div>
-        <a href="https://transrentals.in/" target="_blank" class="plive">View Live Site</a>
+        <span class="plive">View Live Site</span>
       </div>
-    </div>
+    </a>
 
     <!-- ECOMMARKT -->
-    <div class="pcard r3d d1 tilt">
+    <a href="https://ecommarkt.com/" target="_blank" rel="noopener" class="pcard r3d d1 tilt">
       <div class="pglow"></div>
       <div class="pbrowser">
         <div class="bdots"><span class="bdot-r"></span><span class="bdot-y"></span><span class="bdot-g"></span></div>
@@ -608,12 +614,12 @@ footer p{font-size:12px;color:var(--dim)}
         <div class="ptype">Hyperlocal Delivery Platform</div>
         <p class="pdesc">Local digital mall — <strong style="color:var(--tx)">10-min delivery, 500+ cities</strong>. Groceries, medicines, pet supplies & 37+ home services. Full cart, payments, and order management.</p>
         <div class="ptags"><span class="ptag">Next.js</span><span class="ptag">Laravel</span><span class="ptag">MySQL</span><span class="ptag">Payment APIs</span></div>
-        <a href="https://ecommarkt.com/" target="_blank" class="plive">View Live Site</a>
+        <span class="plive">View Live Site</span>
       </div>
-    </div>
+    </a>
 
     <!-- GREYACADEMY -->
-    <div class="pcard r3d d1 tilt">
+    <a href="https://greyacademy.co.in/" target="_blank" rel="noopener" class="pcard r3d d1 tilt">
       <div class="pglow"></div>
       <div class="pbrowser">
         <div class="bdots"><span class="bdot-r"></span><span class="bdot-y"></span><span class="bdot-g"></span></div>
@@ -625,12 +631,12 @@ footer p{font-size:12px;color:var(--dim)}
         <div class="ptype">Ed-Tech Learning Platform</div>
         <p class="pdesc"><strong style="color:var(--tx)">10,000+ learners</strong>, 100+ courses, live coding playground (15+ languages), AI mentoring & auto-graded quizzes. 85% students hired within 6 months.</p>
         <div class="ptags"><span class="ptag">React.js</span><span class="ptag">Laravel</span><span class="ptag">TiDB</span><span class="ptag">AI</span></div>
-        <a href="https://greyacademy.co.in/" target="_blank" class="plive">View Live Site</a>
+        <span class="plive">View Live Site</span>
       </div>
-    </div>
+    </a>
 
     <!-- THE AWAKEN BUDDHA -->
-    <div class="pcard r3d d2 tilt">
+    <a href="https://theawakenbuddha.com/" target="_blank" rel="noopener" class="pcard r3d d2 tilt">
       <div class="pglow"></div>
       <div class="pbrowser">
         <div class="bdots"><span class="bdot-r"></span><span class="bdot-y"></span><span class="bdot-g"></span></div>
@@ -642,12 +648,12 @@ footer p{font-size:12px;color:var(--dim)}
         <div class="ptype">Wellness & Content Platform</div>
         <p class="pdesc">Mindfulness brand — "stories for your mind." SEO scaled from zero to <strong style="color:var(--tx)">50,000+ monthly organic impressions</strong>. Content feed, threads, and articles.</p>
         <div class="ptags"><span class="ptag">WordPress</span><span class="ptag">Oxygen Builder</span><span class="ptag">Technical SEO</span></div>
-        <a href="https://theawakenbuddha.com/" target="_blank" class="plive">View Live Site</a>
+        <span class="plive">View Live Site</span>
       </div>
-    </div>
+    </a>
 
     <!-- SN GLOBAL -->
-    <div class="pcard r3d d2 tilt">
+    <a href="https://www.snglobalbridgesolution.com/" target="_blank" rel="noopener" class="pcard r3d d2 tilt">
       <div class="pglow"></div>
       <div class="pbrowser">
         <div class="bdots"><span class="bdot-r"></span><span class="bdot-y"></span><span class="bdot-g"></span></div>
@@ -659,9 +665,9 @@ footer p{font-size:12px;color:var(--dim)}
         <div class="ptype">B2B Accounting & Tax Firm</div>
         <p class="pdesc">US-facing outsourced accounting and tax firm. <strong style="color:var(--tx)">98% client retention, $50M+ tax savings</strong>. Bookkeeping, payroll, CFO advisory for CPA firms.</p>
         <div class="ptags"><span class="ptag">Next.js</span><span class="ptag">Laravel</span><span class="ptag">SEO</span></div>
-        <a href="https://www.snglobalbridgesolution.com/" target="_blank" class="plive">View Live Site</a>
+        <span class="plive">View Live Site</span>
       </div>
-    </div>
+    </a>
 
     <!-- SCAMSNIPER — academic, full width -->
     <div class="pcard pacad r3d d3 tilt">
@@ -908,6 +914,7 @@ if(sg) cats.forEach((cat,i) => {
   d.className = 'sk-cat r3d' + (i%2?' d1':'');
   d.innerHTML = `<div class="sk-cat-hd"><span class="sk-cat-ic">${cat.ic}</span><span class="sk-cat-nm">${cat.nm}</span></div><div class="sk-tags">${cat.tags.map(t=>`<span class="sk-tag">${t}</span>`).join('')}</div>`;
   sg.appendChild(d);
+  ro.observe(d);
 });
 
 // ══════════════════════════════════════════════════════
